@@ -126,10 +126,18 @@
 
             },
             attack: function() {
-
+                if(this.hp > 0) {
+                    this.hp -= 25;
+                    this.status = 'attack';
+                    this.updateHp('animate__wobble');
+                }
             },
             feed: function() {
-
+                if(this.hp < 200) {
+                    this.hp += 25;
+                    this.status = 'feed';
+                    this.updateHp('animate__heartBeat');
+                }
             }
         }
         pokemon.render();
