@@ -116,7 +116,7 @@
                 pkName.innerHTML = `${this.name} <small>[${this.type}]</small>`;
                 pkHp.textContent = `HP: ${this.hp}`;
                 pkImage.style.backgroundImage = `url(${this.image})`;
-                this.updateHp('animate__rubberBand');
+                this.updateHp('animate__tada');
             },
             updateHp: function(fx) {
                 pkHp.textContent = `HP: ${this.hp}`;
@@ -133,6 +133,14 @@
             }
         }
         pokemon.render();
+
+        // Events 
+        btnAttack.addEventListener('click', function() {
+            pokemon.attack();
+        });
+        btnFeed.addEventListener('click', function() {
+            pokemon.feed();
+        });
     </script>
 </body>
 </html>
